@@ -5,8 +5,9 @@
   "type": "module",
   "description": "Live country search via countries.dev API (RS School task)",
   "scripts": {
-    "build": "tsc -p tsconfig.json",
-    "dev": "tsc -p tsconfig.json --watch",
+    "build": "tsc -p tsconfig.json --noEmit && vite build",
+    "dev": "vite",
+    "preview": "vite preview",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
     "format": "prettier --write .",
@@ -20,7 +21,7 @@
       "eslint --fix",
       "prettier --write"
     ],
-    "*.{json,css,md,html,yml,yaml}": [
+    "*.{json,css,scss,md,html,yml,yaml}": [
       "prettier --write"
     ]
   },
@@ -30,11 +31,14 @@
     "eslint-config-prettier": "^10.1.8",
     "globals": "^17.14.0",
     "husky": "^9.1.7",
+    "jsdom": "^29.1.1",
     "lint-staged": "^16.4.0",
     "prettier": "^3.10.1",
+    "sass": "^1.108.2",
     "tsx": "^4.23.15",
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.72.2",
+    "vite": "^8.4.0",
     "vitest": "^5.1.0"
   }
 }
