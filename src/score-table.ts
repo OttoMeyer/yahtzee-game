@@ -24,7 +24,7 @@ export class ScoreTable {
 export function record(table: ScoreTable, score: ScoreType = {}): void {
   const keys = Object.keys(score);
   keys.forEach((key) => {
-    if (score[key]) table[key] = score[key];
+    if (score[key] !== undefined) table[key] = score[key];
   });
 }
 

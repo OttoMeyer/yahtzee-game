@@ -15,4 +15,17 @@ export class CubeSet {
   public getDiceValues(): Array<number> {
     return this.cubes.map((cube) => cube.value);
   }
+
+  public toggleSave(index: number): boolean {
+    const cube = this.cubes[index];
+    if (!cube) return false;
+    cube.save = !cube.save;
+    return true;
+  }
+
+  public resetSaves(): void {
+    this.cubes.forEach((cube) => {
+      cube.save = false;
+    });
+  }
 }
