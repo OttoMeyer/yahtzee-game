@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Yahtzee dice game: roll five dice up to three times, hold the ones you like and fill all 13 categories."
+    />
+    <title>Yahtzee</title>
+    <link rel="stylesheet" href="/src/styles.scss" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="app__header">
+        <h1 class="app__title">Yahtzee</h1>
+        <p class="status" aria-live="polite">
+          <span class="status__item">
+            Round <strong data-round></strong> / <span data-total-rounds></span>
+          </span>
+          <span class="status__item">
+            Roll <strong data-roll-count></strong> / <span data-max-rolls></span>
+          </span>
+          <span class="status__item">Score <strong data-total-score></strong></span>
+        </p>
+      </header>
+
+      <section class="board" aria-label="Dice board">
+        <div class="dice" data-dice role="group" aria-label="Dice"></div>
+        <div class="controls">
+          <button type="button" class="button button--primary" data-roll>Roll dice</button>
+          <button type="button" class="button" data-restart>New game</button>
+        </div>
+        <p class="board__hint">
+          Roll up to three times, click the dice you want to hold, then pick a category.
+        </p>
+      </section>
+
+      <section class="card card--paper scorecard" aria-labelledby="scorecard-title">
+        <h2 class="card__title" id="scorecard-title">Scorecard</h2>
+        <table class="table">
+          <thead>
+            <tr>
+              <th scope="col">Category</th>
+              <th scope="col" class="table__score">Score</th>
+            </tr>
+          </thead>
+          <tbody data-categories></tbody>
+          <tfoot>
+            <tr>
+              <th scope="row">Total</th>
+              <td class="table__score" data-total-score></td>
+            </tr>
+          </tfoot>
+        </table>
+      </section>
+
+      <section class="card card--dark records" aria-labelledby="records-title">
+        <h2 class="card__title" id="records-title">High scores</h2>
+        <table class="table">
+          <thead>
+            <tr>
+              <th scope="col">#</th>
+              <th scope="col" class="table__score">Score</th>
+            </tr>
+          </thead>
+          <tbody data-high-scores></tbody>
+        </table>
+        <p class="records__empty" data-no-scores>No finished games yet</p>
+      </section>
+    </main>
+
+    <div class="overlay" data-game-over hidden>
+      <div class="overlay__card" role="dialog" aria-modal="true" aria-labelledby="game-over-title">
+        <h2 id="game-over-title">Game over</h2>
+        <p>Final score <strong data-total-score></strong></p>
+        <button type="button" class="button button--primary" data-restart>Play again</button>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
